@@ -36,23 +36,6 @@
   "ref": "https://www.google.com/search?tbm=isch&q=kettlebell+swing"
  },
  {
-  "id": "ex-burpee",
-  "name": "Burpee",
-  "pattern": "cardio",
-  "equipment": [],
-  "places": [
-   "palestra",
-   "casa",
-   "outdoor"
-  ],
-  "notes": "",
-  "active": true,
-  "reps": "6",
-  "desc": "Da in piedi scendi con le mani a terra, salta in plank, petto a terra, torna con i piedi alle mani e chiudi con un salto.",
-  "img": "",
-  "ref": "https://www.google.com/search?tbm=isch&q=burpee+exercise"
- },
- {
   "id": "ex-hollow",
   "name": "Hollow hold",
   "pattern": "core",
@@ -541,23 +524,6 @@
   "ref": "https://www.google.com/search?tbm=isch&q=sandbag+lunge"
  },
  {
-  "id": "ex-burpee-lateral",
-  "name": "Burpee + salto laterale",
-  "pattern": "cardio",
-  "equipment": [],
-  "places": [
-   "palestra",
-   "casa",
-   "outdoor"
-  ],
-  "notes": "",
-  "reps": "6",
-  "active": true,
-  "desc": "Burpee seguito da un salto laterale (sopra una linea o un ostacolo basso), poi burpee dall'altro lato.",
-  "img": "",
-  "ref": "https://www.google.com/search?tbm=isch&q=burpee+lateral+jump"
- },
- {
   "id": "ex-sit-up",
   "name": "Sit-up",
   "pattern": "core",
@@ -716,23 +682,6 @@
   "desc": "Passo indietro e scendi finché il ginocchio posteriore sfiora terra, poi torna; alterna le gambe.",
   "img": "",
   "ref": "https://www.google.com/search?tbm=isch&q=reverse+lunge+bodyweight"
- },
- {
-  "id": "ex-bosu-plank",
-  "name": "Plank su bosu con gamba sollevata",
-  "pattern": "core",
-  "equipment": [
-   "bosu"
-  ],
-  "places": [
-   "palestra"
-  ],
-  "notes": "Solleva una gamba alla volta",
-  "reps": "6+6",
-  "active": true,
-  "desc": "Plank con avambracci o mani sul bosu: solleva una gamba alla volta mantenendo il bacino fermo.",
-  "img": "",
-  "ref": "https://www.google.com/search?tbm=isch&q=bosu+plank+leg+lift"
  },
  {
   "id": "wu-jumping-jack",
@@ -955,5 +904,1084 @@
   "desc": "Spostamento laterale incrociando la gamba davanti e dietro, anche che ruotano, poi cambia direzione.",
   "ref": "https://www.google.com/search?tbm=isch&q=carioca+drill",
   "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Carioca_Quick_Step/0.jpg"
+ },
+ {
+  "id": "cv-goblet-squat",
+  "name": "Goblet squat al cavo",
+  "pattern": "squat",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola in basso",
+  "active": true,
+  "reps": "12",
+  "desc": "Maniglia o corda al cavo basso tenuta al petto, fai un passo indietro: squat profondo col busto eretto, il cavo ti aiuta a restare in equilibrio.",
+  "ref": "https://www.google.com/search?tbm=isch&q=cable+goblet+squat"
+ },
+ {
+  "id": "cv-pull-through",
+  "name": "Pull-through al cavo",
+  "pattern": "hinge",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola in basso",
+  "active": true,
+  "reps": "12",
+  "desc": "Di spalle al cavo basso, corda tra le gambe: spingi indietro le anche con schiena neutra, poi chiudi in piedi strizzando i glutei.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pull_Through/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=cable+pull+through"
+ },
+ {
+  "id": "cv-rdl",
+  "name": "Stacco rumeno al cavo",
+  "pattern": "hinge",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola in basso",
+  "active": true,
+  "reps": "10",
+  "desc": "Di fronte al cavo basso, maniglie in mano: ginocchia morbide, scendi portando indietro le anche con schiena dritta, risali spingendo il bacino avanti.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Deadlifts/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=cable+romanian+deadlift"
+ },
+ {
+  "id": "cv-reverse-lunge",
+  "name": "Affondo indietro al cavo",
+  "pattern": "lunge",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola in basso",
+  "active": true,
+  "reps": "6+6",
+  "desc": "Maniglia del cavo basso in una mano (o due maniglie): passo lungo indietro, ginocchio posteriore vicino a terra, risali spingendo sul piede davanti.",
+  "ref": "https://www.google.com/search?tbm=isch&q=cable+reverse+lunge"
+ },
+ {
+  "id": "cv-crossover",
+  "name": "Croci ai cavi",
+  "pattern": "push_h",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucole alte o medie",
+  "active": true,
+  "reps": "12",
+  "desc": "Carrucole alte, un passo avanti al centro: gomiti leggermente flessi, porta le maniglie davanti al petto con un arco ampio e torna controllato.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=cable+crossover"
+ },
+ {
+  "id": "cv-chest-press",
+  "name": "Chest press in piedi ai cavi",
+  "pattern": "push_h",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucole a metà altezza",
+  "active": true,
+  "reps": "10",
+  "desc": "Di spalle alla stazione, carrucole all'altezza del petto, piedi sfalsati: spingi le maniglie in avanti fino a braccia tese e torna lento.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Chest_Press/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=standing+cable+chest+press"
+ },
+ {
+  "id": "cv-chest-press-1arm",
+  "name": "Chest press a un braccio al cavo",
+  "pattern": "push_h",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola a metà altezza",
+  "active": true,
+  "reps": "8+8",
+  "desc": "Come la chest press ma con un braccio solo: tieni il busto fermo senza ruotare, è anche un lavoro di core.",
+  "ref": "https://www.google.com/search?tbm=isch&q=single+arm+cable+chest+press"
+ },
+ {
+  "id": "cv-shoulder-press",
+  "name": "Shoulder press ai cavi",
+  "pattern": "push_v",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucole in basso",
+  "active": true,
+  "reps": "10",
+  "desc": "Carrucole basse, maniglie all'altezza delle spalle: spingi sopra la testa senza inarcare la schiena e torna controllato.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Shoulder_Press/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=standing+cable+shoulder+press"
+ },
+ {
+  "id": "cv-lateral-raise",
+  "name": "Alzate laterali al cavo",
+  "pattern": "push_v",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola in basso",
+  "active": true,
+  "reps": "10+10",
+  "desc": "Di fianco al cavo basso, maniglia nella mano lontana: alza il braccio di lato fino all'altezza della spalla, gomito appena flesso.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Low-Pulley_Deltoid_Raise/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=cable+lateral+raise"
+ },
+ {
+  "id": "cv-lat-pulldown",
+  "name": "Lat pulldown in ginocchio",
+  "pattern": "pull_v",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucole alte",
+  "active": true,
+  "reps": "10",
+  "desc": "In ginocchio davanti alla stazione, due maniglie (o corda) dalle carrucole alte: tira i gomiti verso i fianchi aprendo il petto, risali lento.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=kneeling+cable+lat+pulldown"
+ },
+ {
+  "id": "cv-lat-pulldown-1arm",
+  "name": "Lat pulldown a un braccio",
+  "pattern": "pull_v",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola alta",
+  "active": true,
+  "reps": "8+8",
+  "desc": "In ginocchio, una maniglia dalla carrucola alta: tira il gomito verso il fianco senza ruotare il busto, allunga bene in alto.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Arm_Lat_Pulldown/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=single+arm+cable+lat+pulldown+kneeling"
+ },
+ {
+  "id": "cv-straight-pulldown",
+  "name": "Pulldown a braccia tese",
+  "pattern": "pull_v",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola alta",
+  "active": true,
+  "reps": "12",
+  "desc": "In piedi, busto leggermente inclinato, corda o maniglie dalla carrucola alta: braccia quasi tese, porta le mani verso le cosce usando i dorsali.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Pulldown/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=straight+arm+cable+pulldown"
+ },
+ {
+  "id": "cv-row",
+  "name": "Rematore ai cavi bassi",
+  "pattern": "pull_h",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucole in basso",
+  "active": true,
+  "reps": "12",
+  "desc": "Seduto a terra o in piedi con busto inclinato, maniglie dalle carrucole basse: tira verso l'ombelico stringendo le scapole, torna allungando.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=cable+low+row"
+ },
+ {
+  "id": "cv-row-1arm",
+  "name": "Rematore al cavo a un braccio",
+  "pattern": "pull_h",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola a metà",
+  "active": true,
+  "reps": "8+8",
+  "desc": "Piedi sfalsati, una maniglia dalla carrucola a metà altezza: tira il gomito indietro vicino al fianco senza ruotare il busto.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_One-arm_Cable_Pulley_Rows/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=single+arm+cable+row+standing"
+ },
+ {
+  "id": "cv-face-pull",
+  "name": "Face pull",
+  "pattern": "pull_h",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola all'altezza del viso",
+  "active": true,
+  "reps": "12",
+  "desc": "Corda dalla carrucola alta all'altezza del viso: tira verso la fronte aprendo i gomiti in fuori e ruotando le mani indietro.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=cable+face+pull"
+ },
+ {
+  "id": "cv-curl",
+  "name": "Curl al cavo",
+  "pattern": "arms",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola in basso",
+  "active": true,
+  "reps": "12",
+  "desc": "Di fronte al cavo basso, maniglie o barra: gomiti fermi ai fianchi, piega le braccia fino alle spalle e scendi lento.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Biceps_Cable_Curl/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=cable+biceps+curl"
+ },
+ {
+  "id": "cv-rope-hammer",
+  "name": "Curl a corda (hammer)",
+  "pattern": "arms",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola in basso",
+  "active": true,
+  "reps": "12",
+  "desc": "Corda al cavo basso, palmi uno verso l'altro: curl con gomiti fermi, apri leggermente la corda in alto.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Hammer_Curls_-_Rope_Attachment/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=cable+rope+hammer+curl"
+ },
+ {
+  "id": "cv-pushdown",
+  "name": "Pushdown tricipiti",
+  "pattern": "arms",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola alta",
+  "active": true,
+  "reps": "12",
+  "desc": "Corda o maniglia dalla carrucola alta: gomiti incollati ai fianchi, spingi in basso fino a braccia tese, risali solo con gli avambracci.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=cable+triceps+pushdown+rope"
+ },
+ {
+  "id": "cv-overhead-ext",
+  "name": "French press al cavo",
+  "pattern": "arms",
+  "equipment": [
+   "cavi"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carrucola in basso",
+  "active": true,
+  "reps": "12",
+  "desc": "Di spalle alla carrucola bassa, corda dietro la testa: estendi le braccia sopra la testa tenendo i gomiti vicini alle orecchie.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rope_Overhead_Triceps_Extension/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=cable+overhead+triceps+extension"
+ },
+ {
+  "id": "db-goblet-squat",
+  "name": "Goblet squat manubrio",
+  "pattern": "squat",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "10",
+  "desc": "Un manubrio tenuto in verticale al petto: squat profondo con busto eretto, ginocchia in linea con le punte.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=goblet+squat+dumbbell"
+ },
+ {
+  "id": "db-thruster",
+  "name": "Thruster manubri",
+  "pattern": "squat",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "8",
+  "desc": "Manubri sulle spalle: squat completo, e risalendo spingi i manubri sopra la testa in un unico movimento.",
+  "ref": "https://www.google.com/search?tbm=isch&q=dumbbell+thruster"
+ },
+ {
+  "id": "db-swing",
+  "name": "Swing manubrio",
+  "pattern": "hinge",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "12",
+  "desc": "Un manubrio a due mani tra le gambe: spingi indietro le anche e poi esplodi in avanti con i glutei, il manubrio sale fino al petto.",
+  "ref": "https://www.google.com/search?tbm=isch&q=dumbbell+swing"
+ },
+ {
+  "id": "db-snatch",
+  "name": "Snatch manubrio a un braccio",
+  "pattern": "hinge",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "5+5",
+  "desc": "Manubrio a terra tra i piedi: stacco esplosivo e porta il manubrio sopra la testa in un solo movimento, braccio teso. Scendi controllato.",
+  "ref": "https://www.google.com/search?tbm=isch&q=dumbbell+snatch"
+ },
+ {
+  "id": "db-reverse-lunge",
+  "name": "Affondi indietro manubri",
+  "pattern": "lunge",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "6+6",
+  "desc": "Manubri lungo i fianchi: passo indietro, ginocchio posteriore vicino a terra, risali spingendo sul piede davanti.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Rear_Lunge/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=dumbbell+reverse+lunge"
+ },
+ {
+  "id": "db-bulgarian",
+  "name": "Bulgarian split squat manubri",
+  "pattern": "lunge",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Serve una panca o una sedia",
+  "active": true,
+  "reps": "6+6",
+  "desc": "Piede dietro appoggiato su panca o sedia, manubri in mano: scendi in verticale sulla gamba davanti e risali spingendo sul tallone.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Split_Squat_with_Dumbbells/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=bulgarian+split+squat+dumbbell"
+ },
+ {
+  "id": "db-floor-press",
+  "name": "Floor press manubri",
+  "pattern": "push_h",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "10",
+  "desc": "Sdraiato a terra, ginocchia piegate: spingi i manubri dal petto in alto fino a braccia tese, scendi finché i gomiti toccano terra.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Floor_Press/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=dumbbell+floor+press"
+ },
+ {
+  "id": "db-arnold",
+  "name": "Arnold press",
+  "pattern": "push_v",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "8",
+  "desc": "Manubri davanti al viso con palmi verso di te: spingendo in alto ruota i palmi in avanti, al ritorno ruota di nuovo.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=arnold+press"
+ },
+ {
+  "id": "db-lateral-raise",
+  "name": "Alzate laterali manubri",
+  "pattern": "push_v",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Carico leggero",
+  "active": true,
+  "reps": "12",
+  "desc": "In piedi, manubri lungo i fianchi: alza le braccia di lato fino all'altezza delle spalle, gomiti appena flessi, scendi lento.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lateral_Raise/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=dumbbell+lateral+raise"
+ },
+ {
+  "id": "db-row-1arm",
+  "name": "Rematore manubrio a un braccio",
+  "pattern": "pull_h",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "8+8",
+  "desc": "Mano e ginocchio su panca (o mano su un appoggio), schiena piatta: tira il manubrio verso l'anca col gomito vicino al corpo.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=one+arm+dumbbell+row"
+ },
+ {
+  "id": "db-bent-row",
+  "name": "Rematore a busto flesso con manubri",
+  "pattern": "pull_h",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "10",
+  "desc": "Busto inclinato a 45°, schiena dritta, manubri sotto le spalle: tirali verso i fianchi stringendo le scapole.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=bent+over+dumbbell+row"
+ },
+ {
+  "id": "db-hammer-curl",
+  "name": "Curl martello",
+  "pattern": "arms",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "10",
+  "desc": "Manubri con palmi uno verso l'altro: gomiti fermi ai fianchi, piega le braccia e scendi lento.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=hammer+curl"
+ },
+ {
+  "id": "db-overhead-ext",
+  "name": "Estensioni tricipiti con manubrio",
+  "pattern": "arms",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "10",
+  "desc": "Un manubrio a due mani sopra la testa: scendi dietro la nuca piegando solo i gomiti, poi estendi.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_One-Arm_Triceps_Extension/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=dumbbell+overhead+triceps+extension"
+ },
+ {
+  "id": "db-russian-twist",
+  "name": "Russian twist con manubrio",
+  "pattern": "core",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "8+8",
+  "desc": "Seduto, busto inclinato indietro, piedi sollevati o a terra: ruota il busto portando il manubrio da un fianco all'altro.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Russian_Twist/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=russian+twist+dumbbell"
+ },
+ {
+  "id": "db-farmer",
+  "name": "Farmer carry",
+  "pattern": "carry",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "30 m",
+  "desc": "Manubri pesanti lungo i fianchi: cammina a passi corti con spalle basse e busto alto.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=farmer+carry+dumbbell"
+ },
+ {
+  "id": "db-suitcase",
+  "name": "Suitcase carry",
+  "pattern": "carry",
+  "equipment": [
+   "manubri"
+  ],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "20+20 m",
+  "desc": "Un solo manubrio pesante in una mano: cammina restando dritto senza piegarti di lato. Cambia mano.",
+  "ref": "https://www.google.com/search?tbm=isch&q=suitcase+carry"
+ },
+ {
+  "id": "bw-pushup-concentric",
+  "name": "Push-up salita lenta",
+  "pattern": "push_h",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "6",
+  "desc": "Scendi in 1 secondo, poi risali lentamente in 3-4 secondi tenendo il corpo dritto. Se serve, ginocchia a terra.",
+  "ref": "https://www.google.com/search?tbm=isch&q=push+up+slow+concentric"
+ },
+ {
+  "id": "bw-bench-dip",
+  "name": "Dip su panca",
+  "pattern": "arms",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Ginocchia piegate = più facile",
+  "active": true,
+  "reps": "10",
+  "desc": "Mani sul bordo di panca o sedia, gambe avanti: scendi piegando i gomiti a 90° e risali spingendo coi tricipiti.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Dips/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=bench+dips"
+ },
+ {
+  "id": "bw-single-bridge",
+  "name": "Ponte glutei a una gamba",
+  "pattern": "hinge",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "8+8",
+  "desc": "Sdraiato, un piede a terra e l'altra gamba tesa: spingi sul tallone e solleva il bacino, tieni 1 secondo in alto.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single_Leg_Glute_Bridge/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=single+leg+glute+bridge"
+ },
+ {
+  "id": "bw-bulgarian",
+  "name": "Bulgarian split squat",
+  "pattern": "lunge",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa"
+  ],
+  "notes": "Serve una panca o una sedia",
+  "active": true,
+  "reps": "6+6",
+  "desc": "Piede dietro su panca o sedia: scendi in verticale sulla gamba davanti, ginocchio in linea con la punta, e risali.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Split_Squats/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=bulgarian+split+squat"
+ },
+ {
+  "id": "bw-lateral-lunge",
+  "name": "Affondi laterali",
+  "pattern": "lunge",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "6+6",
+  "desc": "Passo largo di lato, siediti sull'anca della gamba che si piega tenendo l'altra tesa, poi torna al centro.",
+  "ref": "https://www.google.com/search?tbm=isch&q=lateral+lunge"
+ },
+ {
+  "id": "bw-plank-leg",
+  "name": "Plank con gamba sollevata",
+  "pattern": "core",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "6+6",
+  "desc": "In plank sugli avambracci: solleva una gamba tesa di pochi centimetri, tieni 2 secondi, alterna senza muovere il bacino.",
+  "ref": "https://www.google.com/search?tbm=isch&q=plank+leg+lift"
+ },
+ {
+  "id": "bw-plank-updown",
+  "name": "Plank up-down",
+  "pattern": "core",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "6+6",
+  "desc": "Da plank sugli avambracci sali sulle mani una alla volta e poi torna giù, cercando di non far oscillare il bacino.",
+  "ref": "https://www.google.com/search?tbm=isch&q=plank+up+down"
+ },
+ {
+  "id": "bw-side-plank",
+  "name": "Side plank",
+  "pattern": "core",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "20\"+20\"",
+  "desc": "Su un avambraccio, corpo in linea dalla testa ai piedi: tieni il bacino alto. Ginocchia a terra per facilitare.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=side+plank"
+ },
+ {
+  "id": "bw-side-plank-dip",
+  "name": "Side plank con hip dip",
+  "pattern": "core",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "8+8",
+  "desc": "In side plank: abbassa il bacino verso terra e risali in alto, movimento controllato.",
+  "ref": "https://www.google.com/search?tbm=isch&q=side+plank+hip+dips"
+ },
+ {
+  "id": "bw-side-plank-rot",
+  "name": "Side plank con rotazione",
+  "pattern": "core",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "6+6",
+  "desc": "In side plank col braccio libero in alto: passalo sotto il busto ruotando, poi riapri verso il soffitto.",
+  "ref": "https://www.google.com/search?tbm=isch&q=side+plank+rotation+thread+the+needle"
+ },
+ {
+  "id": "bw-crunch",
+  "name": "Crunch",
+  "pattern": "core",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "15",
+  "desc": "Sdraiato, ginocchia piegate, mani alle tempie: solleva solo le spalle da terra contraendo l'addome, senza tirare il collo.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunches/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=crunch"
+ },
+ {
+  "id": "bw-bicycle",
+  "name": "Bicycle crunch",
+  "pattern": "core",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "10+10",
+  "desc": "Spalle sollevate, mani alle tempie: porta il gomito verso il ginocchio opposto mentre l'altra gamba si distende, alterna.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Air_Bike/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=bicycle+crunch"
+ },
+ {
+  "id": "bw-reverse-crunch",
+  "name": "Reverse crunch",
+  "pattern": "core",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "12",
+  "desc": "Sdraiato, ginocchia piegate sopra il bacino: arrotola il bacino portando le ginocchia verso il petto, scendi lento.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Crunch/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=reverse+crunch"
+ },
+ {
+  "id": "bw-leg-raise",
+  "name": "Leg raise",
+  "pattern": "core",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "Ginocchia piegate = più facile",
+  "active": true,
+  "reps": "10",
+  "desc": "Sdraiato, mani sotto i glutei: alza le gambe tese fino alla verticale e scendi lento senza staccare la zona lombare.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flat_Bench_Lying_Leg_Raise/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=lying+leg+raise"
+ },
+ {
+  "id": "bw-flutter",
+  "name": "Flutter kick",
+  "pattern": "core",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "20\"",
+  "desc": "Sdraiato, gambe tese sollevate di poco: battile alternate su e giù, zona lombare a contatto col pavimento.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flutter_Kicks/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=flutter+kicks"
+ },
+ {
+  "id": "bw-heel-taps",
+  "name": "Tocchi talloni",
+  "pattern": "core",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "10+10",
+  "desc": "Sdraiato, ginocchia piegate, spalle sollevate: piegati di lato toccando il tallone destro e poi il sinistro.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Heel_Touchers/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=heel+taps+abs"
+ },
+ {
+  "id": "bw-hollow-rock",
+  "name": "Hollow rock",
+  "pattern": "core",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "15",
+  "desc": "In posizione hollow (schiena bassa a terra, braccia e gambe tese sollevate): dondola avanti e indietro mantenendo la forma.",
+  "ref": "https://www.google.com/search?tbm=isch&q=hollow+rock"
+ },
+ {
+  "id": "bw-dead-bug",
+  "name": "Dead bug",
+  "pattern": "core",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "6+6",
+  "desc": "Sdraiato, braccia in alto e ginocchia a 90°: distendi braccio e gamba opposti verso terra senza inarcare la schiena, alterna.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=dead+bug+exercise"
+ },
+ {
+  "id": "bw-high-knees",
+  "name": "High knees",
+  "pattern": "cardio",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "30",
+  "desc": "Corsa sul posto portando le ginocchia all'altezza dell'anca, braccia attive, appoggio sugli avampiedi.",
+  "ref": "https://www.google.com/search?tbm=isch&q=high+knees+exercise"
+ },
+ {
+  "id": "bw-skater",
+  "name": "Skater jump",
+  "pattern": "cardio",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "8+8",
+  "desc": "Salto laterale da una gamba all'altra atterrando morbido, la gamba libera passa dietro.",
+  "ref": "https://www.google.com/search?tbm=isch&q=skater+jumps"
+ },
+ {
+  "id": "bw-plank-jack",
+  "name": "Plank jack",
+  "pattern": "cardio",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "reps": "20",
+  "desc": "In plank sulle mani: salta aprendo e chiudendo i piedi, bacino fermo.",
+  "ref": "https://www.google.com/search?tbm=isch&q=plank+jacks"
+ },
+ {
+  "id": "mo-child",
+  "name": "Posizione del bambino",
+  "pattern": "mobility",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "desc": "In ginocchio, siediti sui talloni e allunga le braccia avanti col petto verso terra. Respira lento.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Childs_Pose/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=child+pose+stretch"
+ },
+ {
+  "id": "mo-quad",
+  "name": "Allungamento quadricipite",
+  "pattern": "mobility",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "desc": "In piedi (o sdraiato su un fianco), afferra il collo del piede e porta il tallone al gluteo, ginocchia vicine. Cambia lato a metà.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Quad_Stretch/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=quad+stretch"
+ },
+ {
+  "id": "mo-hamstring",
+  "name": "Allungamento femorali",
+  "pattern": "mobility",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "desc": "Seduto con una gamba tesa: inclinati in avanti dalle anche con schiena dritta verso il piede. Cambia lato a metà.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Floor_Hamstring_Stretch/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=seated+hamstring+stretch"
+ },
+ {
+  "id": "mo-piriformis",
+  "name": "Allungamento piriforme",
+  "pattern": "mobility",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "desc": "Sdraiato, caviglia sopra il ginocchio opposto (a \"4\"): tira la coscia verso il petto. Cambia lato a metà.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Glute/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=figure+four+stretch"
+ },
+ {
+  "id": "mo-chest-wall",
+  "name": "Allungamento pettorale al muro",
+  "pattern": "mobility",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "desc": "Avambraccio appoggiato al muro, gomito all'altezza della spalla: ruota il busto dalla parte opposta. Cambia lato a metà.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chest_And_Front_Of_Shoulder_Stretch/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=doorway+chest+stretch"
+ },
+ {
+  "id": "mo-cobra",
+  "name": "Cobra",
+  "pattern": "mobility",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "desc": "Prono, mani sotto le spalle: spingi e solleva il petto tenendo il bacino a terra, spalle basse.",
+  "ref": "https://www.google.com/search?tbm=isch&q=cobra+stretch"
+ },
+ {
+  "id": "mo-hip-flexor",
+  "name": "Allungamento flessori dell'anca",
+  "pattern": "mobility",
+  "equipment": [],
+  "places": [
+   "palestra",
+   "casa",
+   "outdoor"
+  ],
+  "notes": "",
+  "active": true,
+  "desc": "In affondo con ginocchio dietro a terra: porta il bacino in avanti e stringi il gluteo della gamba dietro. Cambia lato a metà.",
+  "img": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Hip_Flexor/0.jpg",
+  "ref": "https://www.google.com/search?tbm=isch&q=kneeling+hip+flexor+stretch"
  }
 ]

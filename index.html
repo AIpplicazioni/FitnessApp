@@ -296,14 +296,14 @@ dialog textarea{width:100%;font-family:ui-monospace,monospace;font-size:12px}
 (() => {
 'use strict';
 // GitHub Pages lets browsers cache index.html for up to 10 min: check for a newer published version and reload once
-const APP_VERSION='2026-11-26.5';
+const APP_VERSION='2026-12-04.1';
 (async()=>{ try{ const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}); const m=(await r.text()).match(/APP_VERSION='([^']+)'/);
   if(m && m[1]!==APP_VERSION){ await fetch(location.pathname,{cache:'reload'}); let k='sp.reloaded.'+m[1]; let done=false; try{ done=sessionStorage.getItem(k); sessionStorage.setItem(k,'1'); }catch(e){} if(!done) location.reload(); } }catch(e){} })();
 // ---------- vocabulary ----------
 const PLACES = [['palestra','Palestra','Focus attuale'],['casa','Casa','Base pronta'],['outdoor','Outdoor','Base pronta']];
 // only equipment used by exercises in the library, plus cardio machines for the warm-up; kept in alphabetical order
 const EQUIP = [
- ['bike','Bici / cyclette'],['bosu','Bosu'],['corda','Corda per saltare'],['elastici','Elastici'],['ellittica','Ellittica'],['kettlebell','Kettlebell'],
+ ['bike','Bici / cyclette'],['cavi','Stazione cavi'],['corda','Corda per saltare'],['elastici','Elastici'],['ellittica','Ellittica'],['kettlebell','Kettlebell'],
  ['manubri','Manubri'],['palla_medica','Palla medica'],['sandbag','Sandbag'],['slider','Slider'],['tapis','Tapis roulant'],['trx','TRX'],['vogatore','Vogatore']
 ].sort((x,y)=>x[1].localeCompare(y[1],'it',{sensitivity:'base'}));
 const PLACE_EQUIP = { palestra: EQUIP.map(e=>e[0]), casa:['manubri','kettlebell','elastici','corda','slider'], outdoor:['elastici','trx','corda'] };
