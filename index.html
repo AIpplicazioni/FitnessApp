@@ -296,7 +296,7 @@ dialog textarea{width:100%;font-family:ui-monospace,monospace;font-size:12px}
 (() => {
 'use strict';
 // GitHub Pages lets browsers cache index.html for up to 10 min: check for a newer published version and reload once
-const APP_VERSION='2026-12-11.1';
+const APP_VERSION='2026-12-11.2';
 (async()=>{ try{ const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}); const m=(await r.text()).match(/APP_VERSION='([^']+)'/);
   if(m && m[1]!==APP_VERSION){ await fetch(location.pathname,{cache:'reload'}); let k='sp.reloaded.'+m[1]; let done=false; try{ done=sessionStorage.getItem(k); sessionStorage.setItem(k,'1'); }catch(e){} if(!done) location.reload(); } }catch(e){} })();
 // ---------- vocabulary ----------
@@ -307,7 +307,7 @@ const EQUIP = [
  ['manubri','Manubri'],['palla_medica','Palla medica'],['sandbag','Sandbag'],['slider','Slider'],['tapis','Tapis roulant'],['trx','TRX'],['vogatore','Vogatore']
 ].sort((x,y)=>x[1].localeCompare(y[1],'it',{sensitivity:'base'}));
 const PLACE_EQUIP = { palestra: EQUIP.map(e=>e[0]), casa:['manubri','kettlebell','elastici','corda','slider'], outdoor:['elastici','trx','corda'] };
-const FORMATS = [['interval','Stazioni'],['amrap','AMRAP'],['mixed','Stazioni + AMRAP']];
+const FORMATS = [['interval','Stazioni'],['amrap','AMRAP']];
 const MACHINES = { tapis:'Camminata veloce o corsa leggera, aumenta la velocità ogni 2-3 minuti.', ellittica:'Ritmo costante, resistenza bassa che aumenti gradualmente.', vogatore:'Remata fluida a bassa intensità: gambe, busto, braccia. Alza il ritmo verso la fine.', bike:'Pedalata agile, resistenza bassa che aumenti gradualmente.' };
 const WARM_MODES = [['machine','Cardio a macchina'],['body','Corpo libero (attivazione)'],['mix','Metà e metà']];
 const AUX = new Set(['warmup','mobility']);
@@ -406,6 +406,7 @@ const S = Object.assign({ place:'palestra', focus:'total', work:45, rest:15, rou
 const LIM = {stCount:[1,8],stEx:[1,8],stReps:[1,8],amrapMin:[3,30],amrapEx:[2,6],amrapBlocks:[1,4],warmMin:[5,15],stretchMin:[5,15]};
 Object.keys(LIM).forEach(k=>{ S[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],Number(S[k])||LIM[k][0])); });
 if(!FOCUS[S.focus]) S.focus='total';
+if(!FORMATS.some(f=>f[0]===S.format)) S.format='interval';
 const STRETCH_ON=30, STRETCH_CHG=10, WARM_ON=50, WARM_CHG=10, TRANS=15;
 const saveS = () => ls.set('sp.settings',S);
 // equipment per place = place defaults + switched on − switched off (so equipment added later starts selected)
