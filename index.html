@@ -296,7 +296,7 @@ dialog textarea{width:100%;font-family:ui-monospace,monospace;font-size:12px}
 (() => {
 'use strict';
 // GitHub Pages lets browsers cache index.html for up to 10 min: check for a newer published version and reload once
-const APP_VERSION='2026-12-04.1';
+const APP_VERSION='2026-12-11.1';
 (async()=>{ try{ const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}); const m=(await r.text()).match(/APP_VERSION='([^']+)'/);
   if(m && m[1]!==APP_VERSION){ await fetch(location.pathname,{cache:'reload'}); let k='sp.reloaded.'+m[1]; let done=false; try{ done=sessionStorage.getItem(k); sessionStorage.setItem(k,'1'); }catch(e){} if(!done) location.reload(); } }catch(e){} })();
 // ---------- vocabulary ----------
@@ -316,15 +316,17 @@ const repsOf = x => x.reps || DEFAULT_REPS[x.pattern] || '10';
 const safeUrl = u => /^https:\/\/[^\s"'<>]+$/.test(u||'') ? u : '';
 const PATTERNS = [
  ['squat','Squat'],['hinge','Hinge / stacco'],['lunge','Affondi / unilaterale'],['push_h','Spinta orizzontale'],['push_v','Spinta verticale'],
- ['pull_h','Tirata orizzontale'],['pull_v','Tirata verticale'],['core','Core'],['carry','Trasporti'],['cardio','Cardio / metcon'],['arms','Braccia'],
+ ['pull_h','Tirata orizzontale'],['pull_v','Tirata verticale'],['core','Core'],['carry','Trasporti'],['cardio','Cardio'],['arms','Braccia'],
  ['warmup','Riscaldamento / attivazione'],['mobility','Stretching / mobilità']
 ];
 const FOCUS = {
  total:['Total body',['squat','push_h','hinge','pull_h','cardio','lunge','push_v','core','pull_v','carry']],
  upper:['Parte alta',['push_h','pull_h','push_v','pull_v','core','arms','push_h','pull_v','arms','cardio']],
- lower:['Parte bassa',['squat','hinge','lunge','core','cardio','squat','hinge','lunge','carry','core']],
- metcon:['Metcon',['cardio','squat','push_h','cardio','hinge','core','cardio','lunge','pull_h','carry']]
+ lower:['Parte bassa',['squat','hinge','lunge','core','cardio','squat','hinge','lunge','carry','core']]
 };
+// focus no longer offered, kept so saved plans and history still open
+const FOCUS_OLD = { metcon:['Metcon',['cardio','squat','push_h','cardio','hinge','core','cardio','lunge','pull_h','carry']] };
+const focusOf = id => FOCUS[id]||FOCUS_OLD[id]||FOCUS.total;
 const INTERVALS = [[45,15],[40,20],[30,30],[50,10],[20,10],[60,30]];
 const lbl = (list,id) => (list.find(x=>x[0]===id)||[,id])[1];
 const $ = id => document.getElementById(id);
@@ -403,6 +405,7 @@ const S = Object.assign({ place:'palestra', focus:'total', work:45, rest:15, rou
   warmOn:true, warmMin:8, warmMode:'machine', warmMach:'', stretchOn:true, stretchMin:8 }, ls.get('sp.settings',{}));
 const LIM = {stCount:[1,8],stEx:[1,8],stReps:[1,8],amrapMin:[3,30],amrapEx:[2,6],amrapBlocks:[1,4],warmMin:[5,15],stretchMin:[5,15]};
 Object.keys(LIM).forEach(k=>{ S[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],Number(S[k])||LIM[k][0])); });
+if(!FOCUS[S.focus]) S.focus='total';
 const STRETCH_ON=30, STRETCH_CHG=10, WARM_ON=50, WARM_CHG=10, TRANS=15;
 const saveS = () => ls.set('sp.settings',S);
 // equipment per place = place defaults + switched on − switched off (so equipment added later starts selected)
@@ -571,7 +574,7 @@ function editStation(k,what,d){
   if(what==='reps') st.reps=Math.min(8,Math.max(1,st.reps+d));
   else if(what==='ex'){
     if(d<0){ if(st.ex.length>1){ st.ex.pop(); st.slots.pop(); } }
-    else if(st.ex.length<8){ const tpl=FOCUS[plan.focus][1], pat=tplSlot(tpl,k*8+st.ex.length+3), used=new Set(st.ex.map(x=>x.id)), all=new Set(plan.stations.flatMap(s=>s.ex.map(x=>x.id)));
+    else if(st.ex.length<8){ const tpl=focusOf(plan.focus)[1], pat=tplSlot(tpl,k*8+st.ex.length+3), used=new Set(st.ex.map(x=>x.id)), all=new Set(plan.stations.flatMap(s=>s.ex.map(x=>x.id)));
       const x=pickOne(pool(plan.place,equipFor(plan.place)),pat,used,all,recency(),st.ex[st.ex.length-1]); if(x){ st.ex.push(x); st.slots.push(pat); } }
   }
   else if(what==='del' && plan.stations.length>1) plan.stations.splice(k,1);
@@ -580,7 +583,7 @@ function editStation(k,what,d){
 function renderPlan(){
   const ld=lastDone(), now=Date.now();
   norm(plan);
-  $('planTitle').textContent = FOCUS[plan.focus][0]+' · '+lbl(PLACES,plan.place);
+  $('planTitle').textContent = focusOf(plan.focus)[0]+' · '+lbl(PLACES,plan.place);
   const St=plan.stations, A=plan.amraps;
   $('planMeta').textContent = planSummary(plan)+' · '+dur(planDuration(plan));
   const row=(x,i,key,slot,lead)=>{ const days = ld[x.id]? Math.floor((now-ld[x.id])/864e5) : null; const img=safeUrl(x.img);
@@ -609,7 +612,7 @@ $('genBtn').onclick=generate; $('regenBtn').onclick=generate; $('startBtn').oncl
 function renderRecent(){
   const list=data.plans.slice(0,6);
   $('recentWrap').hidden=!list.length;
-  $('recentList').innerHTML=list.map(p0=>{ const p=norm(JSON.parse(JSON.stringify(p0))); return `<div class="card"><div><strong>${esc((FOCUS[p.focus]||['Scheda'])[0])} · ${esc(lbl(PLACES,p.place))}</strong><p>${new Date(p.createdAt).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(planSummary(p))} · ${esc([...p.stations.flatMap(s=>s.ex),...p.amraps.flatMap(b=>b.ex)].map(x=>x.name).join(', '))}</p></div><div class="acts"><button class="btn ghost small" data-load="${esc(p0.id)}">Apri</button></div></div>`; }).join('');
+  $('recentList').innerHTML=list.map(p0=>{ const p=norm(JSON.parse(JSON.stringify(p0))); return `<div class="card"><div><strong>${esc(focusOf(p.focus)[0])} · ${esc(lbl(PLACES,p.place))}</strong><p>${new Date(p.createdAt).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(planSummary(p))} · ${esc([...p.stations.flatMap(s=>s.ex),...p.amraps.flatMap(b=>b.ex)].map(x=>x.name).join(', '))}</p></div><div class="acts"><button class="btn ghost small" data-load="${esc(p0.id)}">Apri</button></div></div>`; }).join('');
 }
 $('recentList').addEventListener('click',e=>{ const b=e.target.closest('[data-load]'); if(!b) return; const p=data.plans.find(x=>x.id===b.dataset.load); if(!p) return; plan=norm(JSON.parse(JSON.stringify(p))); plan.id='p_'+uidGen(); plan.createdAt=new Date().toISOString(); plan.createdBy=store.uid||null; renderPlan(); go('plan'); });
 
@@ -792,7 +795,7 @@ function renderHistory(){
   const h=[...data.history].sort((a,b)=>b.date.localeCompare(a.date));
   const month=h.filter(x=>Date.now()-new Date(x.date).getTime()<30*864e5);
   $('histStats').textContent = h.length? `${h.length} allenamenti · ${month.length} negli ultimi 30 giorni · ${dur(month.reduce((a,x)=>a+(x.durationSec||0),0))} totali nel mese` : '';
-  $('histList').innerHTML = h.length? h.map(x=>`<div class="card"><div><strong class="when">${new Date(x.date).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})}</strong> · ${esc((FOCUS[x.focus]||['—'])[0])} · ${esc(lbl(PLACES,x.place))}${x.complete?'':' <span class="tag fb">parziale</span>'}<p>${[x.warmMin?`Risc. ${x.warmMin}'`:'', x.stCount?`${x.stCount} stazioni × ${x.stEx} es. × ${x.stReps} · ${x.work}/${x.rest}s`:x.rounds?`${x.rounds}×${x.stations} · ${x.work}/${x.rest}s`:'', ...(x.amraps||[]).map(b=>`AMRAP ${b.min}' · ${b.laps} giri`), x.stretchMin?`Stretching ${x.stretchMin}'`:''].filter(Boolean).join(' + ')} · ${dur(x.durationSec||0)}${x.rpe?' · RPE '+x.rpe:''}</p><p>${esc((x.exNames||[]).join(', '))}</p>${x.note?`<p><em>${esc(x.note)}</em></p>`:''}</div><div class="acts"><button class="link" data-del="${esc(x.id)}" aria-label="Elimina allenamento">✕</button></div></div>`).join('') : '<div class="empty">Nessun allenamento salvato. A fine allenamento premi "Salva nello storico".</div>';
+  $('histList').innerHTML = h.length? h.map(x=>`<div class="card"><div><strong class="when">${new Date(x.date).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})}</strong> · ${esc(focusOf(x.focus)[0])} · ${esc(lbl(PLACES,x.place))}${x.complete?'':' <span class="tag fb">parziale</span>'}<p>${[x.warmMin?`Risc. ${x.warmMin}'`:'', x.stCount?`${x.stCount} stazioni × ${x.stEx} es. × ${x.stReps} · ${x.work}/${x.rest}s`:x.rounds?`${x.rounds}×${x.stations} · ${x.work}/${x.rest}s`:'', ...(x.amraps||[]).map(b=>`AMRAP ${b.min}' · ${b.laps} giri`), x.stretchMin?`Stretching ${x.stretchMin}'`:''].filter(Boolean).join(' + ')} · ${dur(x.durationSec||0)}${x.rpe?' · RPE '+x.rpe:''}</p><p>${esc((x.exNames||[]).join(', '))}</p>${x.note?`<p><em>${esc(x.note)}</em></p>`:''}</div><div class="acts"><button class="link" data-del="${esc(x.id)}" aria-label="Elimina allenamento">✕</button></div></div>`).join('') : '<div class="empty">Nessun allenamento salvato. A fine allenamento premi "Salva nello storico".</div>';
 }
 $('histList').addEventListener('click',async e=>{ const b=e.target.closest('[data-del]'); if(!b) return; if(b.dataset.armed){ try{ await store.deleteSession(b.dataset.del); }catch(err){} } else { b.dataset.armed='1'; b.textContent='Elimina?'; } });
 
