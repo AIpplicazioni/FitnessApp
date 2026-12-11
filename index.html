@@ -208,7 +208,7 @@ dialog textarea{width:100%;font-family:ui-monospace,monospace;font-size:12px}
       <h1>Formato</h1>
       <div class="place" id="formatOpts"></div>
       <p class="note" id="formatNote"></p>
-      <div class="kicker" style="margin-top:6px">Personalizza il formato</div>
+      <div class="kicker" style="margin-top:6px" id="fmtKicker">Personalizza il formato</div>
     <div class="panel stack" id="intPanel">
       <div><h2>Stazioni</h2></div>
       <div class="row">
@@ -249,7 +249,7 @@ dialog textarea{width:100%;font-family:ui-monospace,monospace;font-size:12px}
     </div>
     <div class="wfoot">
       <p class="warning" id="genWarn" hidden></p>
-      <div class="row" style="justify-content:space-between;align-items:center"><span class="note" id="totalWrap">Durata totale <b class="total" id="totalOut"></b></span></div>
+      <div class="row" style="justify-content:space-between;align-items:center"><span class="note" id="totalWrap">Durata totale <b class="total" id="totalOut"></b></span><span class="note" id="wHint"></span></div>
       <div class="wbtns"><button class="btn ghost" id="wBack">← Indietro</button><button class="btn" id="wNext">Avanti →</button></div>
     </div>
   </section>
@@ -348,7 +348,7 @@ dialog textarea{width:100%;font-family:ui-monospace,monospace;font-size:12px}
 (() => {
 'use strict';
 // GitHub Pages lets browsers cache index.html for up to 10 min: check for a newer published version and reload once
-const APP_VERSION='2026-12-11.3';
+const APP_VERSION='2026-12-11.4';
 (async()=>{ try{ const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}); const m=(await r.text()).match(/APP_VERSION='([^']+)'/);
   if(m && m[1]!==APP_VERSION){ await fetch(location.pathname,{cache:'reload'}); let k='sp.reloaded.'+m[1]; let done=false; try{ done=sessionStorage.getItem(k); sessionStorage.setItem(k,'1'); }catch(e){} if(!done) location.reload(); } }catch(e){} })();
 // ---------- vocabulary ----------
@@ -363,7 +363,7 @@ const FORMATS = [['interval','Circuito a stazioni','Gruppi di esercizi a tempo (
 // places offered in the wizard (outdoor kept only for library and old data)
 const WIZ_PLACES = [['palestra','Palestra'],['casa','Casa']];
 const MACHINES = { tapis:'Camminata veloce o corsa leggera, aumenta la velocità ogni 2-3 minuti.', ellittica:'Ritmo costante, resistenza bassa che aumenti gradualmente.', vogatore:'Remata fluida a bassa intensità: gambe, busto, braccia. Alza il ritmo verso la fine.', bike:'Pedalata agile, resistenza bassa che aumenti gradualmente.' };
-const WARM_MODES = [['machine','Cardio a macchina'],['body','Corpo libero (attivazione)'],['mix','Metà e metà']];
+const WARM_MODES = [['machine','Cardio a macchina'],['body','Corpo libero']];
 const AUX = new Set(['warmup','mobility']);
 const DEFAULT_REPS = {squat:'10',hinge:'10',lunge:'6+6',push_h:'8',push_v:'8',pull_h:'10',pull_v:'5',core:'10',carry:'20 m',cardio:'10',arms:'10'};
 const repsOf = x => x.reps || DEFAULT_REPS[x.pattern] || '10';
@@ -459,9 +459,13 @@ const S = Object.assign({ place:'palestra', focus:'total', work:45, rest:15, rou
   warmOn:true, warmMin:8, warmMode:'machine', warmMach:'', stretchOn:true, stretchMin:8 }, ls.get('sp.settings',{}));
 const LIM = {stCount:[1,8],stEx:[1,8],stReps:[1,8],amrapMin:[3,30],amrapEx:[2,6],amrapBlocks:[1,4],warmMin:[5,15],stretchMin:[5,15]};
 Object.keys(LIM).forEach(k=>{ S[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],Number(S[k])||LIM[k][0])); });
-if(!FOCUS[S.focus]) S.focus='total';
-if(!WIZ_PLACES.some(p=>p[0]===S.place)) S.place='palestra';
-if(!FORMATS.some(f=>f[0]===S.format)) S.format='interval';
+// single choices start empty on every new workout: the user picks them (kept only for "Modifica allenamento")
+const CHOICES=['place','focus','format','warmMode','warmMach'];
+const resetChoices=()=>{ CHOICES.forEach(k=>S[k]=null); };
+if(!FOCUS[S.focus]) S.focus=null;
+if(!WIZ_PLACES.some(p=>p[0]===S.place)) S.place=null;
+if(!FORMATS.some(f=>f[0]===S.format)) S.format=null;
+if(!WARM_MODES.some(m=>m[0]===S.warmMode)) S.warmMode=null;
 const STRETCH_ON=30, STRETCH_CHG=10, WARM_ON=50, WARM_CHG=10, TRANS=15;
 const saveS = () => ls.set('sp.settings',S);
 // equipment per place = place defaults + switched on − switched off (so equipment added later starts selected)
@@ -486,15 +490,25 @@ function showStep(i){
   step=Math.max(0,Math.min(STEPS.length-1,i));
   document.querySelectorAll('[data-wstep]').forEach(el=>el.hidden = el.dataset.wstep!==STEPS[step]);
   $('stepDots').innerHTML=STEPS.map((_,k)=>`<i class="${k<=step?'on':''}"></i>`).join('');
-  $('totalWrap').hidden = step<2;
+  $('totalWrap').hidden = step<3;
   $('wNext').textContent = step===STEPS.length-1? 'Crea allenamento →' : 'Avanti →';
   $('genWarn').hidden=true;
+  renderSetup();
   window.scrollTo(0,0);
 }
-function openWizard(){ renderSetup(); showStep(0); go('train'); }
-$('playBtn').onclick=openWizard;
+function missing(){
+  const k=STEPS[step];
+  if(k==='place' && !S.place) return 'Scegli dove ti alleni.';
+  if(k==='focus' && !S.focus) return 'Scegli il focus.';
+  if(k==='warm' && S.warmOn){ const w=warmConf(equipFor(S.place)); if(!w.mode) return 'Scegli il tipo di riscaldamento.'; if(w.mode==='machine' && !w.mach) return 'Scegli il macchinario.'; }
+  if(k==='format' && !S.format) return 'Scegli il formato.';
+  return '';
+}
+function updNext(){ const m=missing(); $('wNext').disabled=!!m; $('wHint').textContent=m; }
+function openWizard(fresh){ if(fresh===true){ resetChoices(); saveS(); } step=0; renderSetup(); showStep(0); go('train'); }
+$('playBtn').onclick=()=>openWizard(true);
 $('wBack').onclick=()=>{ if(step===0) go('home'); else showStep(step-1); };
-$('wNext').onclick=()=>{ if(step<STEPS.length-1) showStep(step+1); else generate(); };
+$('wNext').onclick=()=>{ if(missing()) return; if(step<STEPS.length-1) showStep(step+1); else generate(); };
 function confirmLeave(){ $('quitConfirm').hidden=false; go('player'); return false; }
 
 // ---------- setup UI ----------
@@ -503,8 +517,8 @@ function compatible(ex,place,eq){ return ex.active!==false && (ex.places||[]).in
 function pool(place,eq,pat){ return data.exercises.filter(x=>compatible(x,place,eq) && (pat? x.pattern===pat : !AUX.has(x.pattern))).map(x=>({...x,equipment:x.equipment||[]})); }
 function machinesFor(eq){ return Object.keys(MACHINES).filter(m=>eq.has(m)); }
 function warmConf(eq){
-  const av=machinesFor(eq), mode = av.length? S.warmMode : 'body', mach = av.includes(S.warmMach)? S.warmMach : av[0]||null;
-  const machSec = mode==='machine'? S.warmMin*60 : mode==='mix'? Math.ceil(S.warmMin/2)*60 : 0;
+  const av=machinesFor(eq), mode = av.length? S.warmMode : 'body', mach = av.includes(S.warmMach)? S.warmMach : null;
+  const machSec = mode==='machine'? S.warmMin*60 : 0;
   return { av, mode, mach: machSec? mach : null, machSec, bodyN: Math.round((S.warmMin*60-machSec)/(WARM_ON+WARM_CHG)) };
 }
 const stretchN = min => Math.round(min*60/(STRETCH_ON+STRETCH_CHG));
@@ -520,15 +534,16 @@ function renderSetup(){
   const w=warmConf(eq);
   $('warmOn').checked=S.warmOn; $('warmPanel').parentElement.hidden=!S.warmOn; $('warmMinOut').textContent=S.warmMin+"'";
   $('warmModeOpts').innerHTML = w.av.length? WARM_MODES.map(([id,n])=>chip(n,w.mode===id,`data-wmode="${id}"`)).join('') : '';
-  $('warmMachWrap').hidden = !w.mach;
+  $('warmMachWrap').hidden = w.mode!=='machine';
   $('warmMachOpts').innerHTML = w.av.map(m=>chip(esc(lbl(EQUIP,m)), m===w.mach, `data-wmach="${m}"`)).join('');
   const wb = pool(S.place,eq,'warmup').length;
-  $('warmNote').textContent = (w.av.length? '' : 'Nessun macchinario cardio tra l\'attrezzatura: riscaldamento a corpo libero. ')
+  $('warmNote').textContent = !w.mode? '' : (w.av.length? '' : 'Nessun macchinario cardio tra l\'attrezzatura: riscaldamento a corpo libero. ')
     + (w.bodyN? `${w.bodyN} esercizi di attivazione da ${WARM_ON}s + ${WARM_CHG}s di cambio (${wb} in archivio).` : `${S.warmMin} minuti continui.`);
   // format
   $('formatOpts').innerHTML = FORMATS.map(([id,n])=>chip(`<strong>${n}</strong>`,S.format===id,`data-format="${id}"`)).join('');
   $('formatNote').textContent = (FORMATS.find(f=>f[0]===S.format)||[])[2]||'';
-  const useInt=S.format!=='amrap', useAm=S.format!=='interval';
+  const useInt=S.format==='interval', useAm=S.format==='amrap';
+  $('fmtKicker').hidden=!S.format;
   $('intPanel').hidden=!useInt; $('amrapPanel').hidden=!useAm;
   const custom = !INTERVALS.some(([w,r])=>w===S.work&&r===S.rest);
   $('intOpts').innerHTML = INTERVALS.map(([w,r])=>chip(`${w}/${r}`, w===S.work&&r===S.rest, `data-int="${w}/${r}"`)).join('') + chip('Personalizzato', custom, 'data-int="custom"');
@@ -540,10 +555,13 @@ function renderSetup(){
   $('stretchOn').checked=S.stretchOn; $('stretchPanel').parentElement.hidden=!S.stretchOn; $('stretchMinOut').textContent=S.stretchMin+"'";
   const sm = pool(S.place,eq,'mobility').length;
   $('stretchNote').textContent = `${stretchN(S.stretchMin)} posizioni da ${STRETCH_ON}s con ${STRETCH_CHG}s per cambiare posizione. `+(sm? `Esercizi presi dall'archivio (${sm}).` : 'Per ora solo timer: aggiungi esercizi con schema "Stretching / mobilità" in Esercizi per vederli proposti.');
-  $('totalOut').textContent = dur(planDuration(skeleton()));
+  const sk=skeleton(); if(step<4){ sk.stations=[]; sk.amraps=[]; } if(step<5) sk.stretch=null;
+  if(sk.warm && sk.warm.machSec && !sk.warm.mach) sk.warm.mach='tapis'; // machine not picked yet: count its minutes anyway
+  $('totalOut').textContent = dur(planDuration(sk));
+  updNext();
 }
 function skeleton(){
-  const eq=equipFor(S.place), useInt=S.format!=='amrap', useAm=S.format!=='interval', w=warmConf(eq);
+  const eq=equipFor(S.place), useInt=S.format==='interval', useAm=S.format==='amrap', w=warmConf(eq);
   return { work:S.work, rest:S.rest, roundRest:S.roundRest, stationRest:S.stationRest, blockRest:S.blockRest,
     warm: S.warmOn? {min:S.warmMin, mach:w.mach, machSec:w.machSec, ex:Array(w.bodyN).fill(null)} : null,
     stations: useInt? Array.from({length:S.stCount},()=>({reps:S.stReps, ex:Array(S.stEx).fill(null)})) : [],
@@ -603,7 +621,7 @@ let plan=null;
 function generate(){
   const eq=equipFor(S.place), pl=pool(S.place,eq);
   const warn=$('genWarn'); warn.hidden=true;
-  const useInt=S.format!=='amrap', useAm=S.format!=='interval';
+  const useInt=S.format==='interval', useAm=S.format==='amrap';
   const need=Math.max(useInt?S.stEx:0, useAm?S.amrapEx:0);
   if(pl.length<need){ warn.textContent=`Per ${lbl(PLACES,S.place)} con questa attrezzatura ci sono ${pl.length} esercizi compatibili: ne servono almeno ${need}. Aggiungine in "Esercizi", attiva più attrezzatura o riduci gli esercizi per stazione/blocco.`; warn.hidden=false; return false; }
   const tpl=FOCUS[S.focus][1], rec=recency(), usedGlobal=new Set();
@@ -668,27 +686,18 @@ function renderPlan(){
   $('planTotal').textContent = dur(planDuration(plan));
   const row=(x,i,key,slot,lead)=>{ const days = ld[x.id]? Math.floor((now-ld[x.id])/864e5) : null; const img=safeUrl(x.img);
     return `<div class="st"><span class="n">${esc(lead)}</span><div class="body" style="display:flex;gap:10px;min-width:0">${img?`<img class="thumb" src="${esc(img)}" alt="" loading="lazy">`:''}<div style="min-width:0"><div class="nm">${esc(x.name)}</div><div class="meta"><span class="tag">${esc(lbl(PATTERNS,x.pattern))}</span>${x.equipment.length?x.equipment.map(e=>`<span class="tag">${esc(lbl(EQUIP,e))}</span>`).join(''):'<span class="tag">Corpo libero</span>'}${x.fallback?`<span class="tag fb" title="Nessun esercizio per lo schema ${esc(lbl(PATTERNS,slot))}">sostituto</span>`:''}${days!==null?`<span class="tag">fatto ${days===0?'oggi':days+' gg fa'}</span>`:''}</div></div></div><button class="btn ghost small" data-swap="${key}:${i}" aria-label="Cambia ${esc(x.name)}">↻</button></div>`; };
-  const plain=(lead,name,note)=>`<div class="st"><span class="n">${esc(lead)}</span><div class="body"><div class="nm">${esc(name)}</div>${note?`<div class="meta">${esc(note)}</div>`:''}</div><span></span></div>`;
   let h='';
-  const W=plan.warm;
-  if(W){ h+=`<article class="round"><header><span>Riscaldamento · ${W.min}'</span><span class="note">${W.ex.length?`${WARM_ON}s + ${WARM_CHG}s cambio`:'continuo'}</span></header>`
-    + (W.mach&&W.machSec? plain(Math.round(W.machSec/60)+"'", lbl(EQUIP,W.mach), MACHINES[W.mach]) : '')
-    + W.ex.map((x,i)=>row(x,i,'w','warmup',String(i+1))).join('') + `</article>`; }
   h+=St.map((st,k)=>`<article class="round"><header><span>Stazione ${k+1} · ripeti ${st.reps}×</span><span class="row" style="gap:6px"><button class="btn ghost small" data-st="${k}:reps:-1" aria-label="Meno ripetizioni stazione ${k+1}">−</button><button class="btn ghost small" data-st="${k}:reps:1" aria-label="Più ripetizioni stazione ${k+1}">+</button></span></header>${
     st.ex.map((x,i)=>row(x,i,'s'+k,st.slots[i],String(i+1))).join('')
     }<div class="row" style="justify-content:space-between;gap:8px;padding:10px 16px;border-top:1px solid var(--line)"><span class="note">${st.ex.length} esercizi · ${plan.work}/${plan.rest}s</span><span class="row" style="gap:6px"><button class="btn ghost small" data-st="${k}:ex:-1">− esercizio</button><button class="btn ghost small" data-st="${k}:ex:1">+ esercizio</button>${St.length>1?`<button class="link" data-st="${k}:del:0" aria-label="Elimina stazione ${k+1}">✕</button>`:''}</span></div></article>`).join('');
   h+=A.map((b,a)=>`<article class="round"><header><span>${A.length>1?'Blocco '+(a+1)+' · ':''}AMRAP ${b.min}'</span><span class="note">più giri possibili</span></header>${
     b.ex.map((x,i)=>row(x,i,'a'+a,b.slots[i],x.reps||repsOf(x))).join('') }</article>`).join('');
-  const Z=plan.stretch;
-  if(Z){ h+=`<article class="round"><header><span>Stretching e mobilità · ${Z.min}'</span><span class="note">${Z.n} × ${STRETCH_ON}s + ${STRETCH_CHG}s cambio</span></header>`
-    + (Z.ex.length? Z.ex.map((x,i)=>row(x,i,'z','mobility',String(i+1))).join('') : plain('⏱', `${Z.n} posizioni libere`, 'Timer guidato: cambia posizione al segnale. Esercizi da aggiungere in archivio.'))
-    + `</article>`; }
   $('planList').innerHTML=h;
 }
 $('planList').addEventListener('click',e=>{
   const s=e.target.closest('[data-st]'); if(s){ const [k,w,d]=s.dataset.st.split(':'); editStation(Number(k),w,Number(d)); return; }
   const b=e.target.closest('[data-swap]'); if(!b) return; const [r,i]=b.dataset.swap.split(':'); swap(r,Number(i)); });
-$('regenBtn').onclick=generate; $('startBtn').onclick=start; $('editBtn').onclick=openWizard;
+$('regenBtn').onclick=generate; $('startBtn').onclick=start; $('editBtn').onclick=()=>openWizard(false);
 function renderRecent(){
   const list=data.plans.slice(0,6);
   $('recentWrap').hidden=!list.length;
